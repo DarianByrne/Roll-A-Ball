@@ -1,0 +1,82 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PlayerController : MonoBehaviour
+{
+    public float speed = 800.0f;
+    // PickUp count
+    private int count = 0;
+    public Text scoreText;
+    public Text winText;
+    public GameObject exitRamp;
+    public GameObject DEBUGStartingCheckpoint;
+    // In future this could be the GameObject of the last checkpoint rather than just it's position
+    private Vector3 lastCheckpoint;
+
+    void Start()
+    {
+        // exitRamp.SetActive(false);
+        //TODO remove after debugging
+        lastCheckpoint = DEBUGStartingCheckpoint.transform.position;
+        Respawn();
+    }
+
+    void FixedUpdate()
+    {
+        float moveHorizontal = Input.GetAxis("Horizontal");
+        float moveVertical = Input.GetAxis("Vertical");
+
+        Vector3 movement = new Vector3(moveHorizontal, 0.0f, moveVertical);
+
+        GetComponent<Rigidbody>().AddForce(Time.deltaTime * speed * movement);
+
+        // Player falls off all platforms
+        if (transform.position.y <= -110)
+        {
+            Respawn();
+        }
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        // Collide with enemies
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            Respawn();
+        }
+
+        // Collide with PickUps
+        if (other.gameObject.CompareTag("PickUp"))
+        {
+            other.gameObject.SetActive(false);
+            count += 1;
+            scoreText.text = "Score: " + count;
+        }
+
+        // Collide with checkpoints
+        if (other.gameObject.CompareTag("Checkpoint"))
+        {
+            lastCheckpoint = other.gameObject.transform.position;
+        }
+
+        if (count >= 16)
+        {
+            // winText.gameObject.SetActive(true);
+            exitRamp.SetActive(true);
+        }
+    }
+
+    private void Respawn()
+    {
+        transform.position = lastCheckpoint;
+        transform.GetComponent<Rigidbody>().velocity = Vector3.zero;
+        transform.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
+    }
+
+    //TODO this better, should be a more general handler for custom checkpoints that are event-bound (like leaving a collision)
+    // void ElavatorCheckpoint()
+    // {
+    //     lastCheckpoint = new Vector3(0.0f, 10.5f, 72.0f);
+    // }
+
+}
