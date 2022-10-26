@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
@@ -6,7 +7,10 @@ public class PlayerController : MonoBehaviour
     public float speed = 800.0f;
     // PickUp count
     private int count = 0;
+    // Lives count (+1 because of the initial respawn)
+    private int lives = 5 + 1;
     public Text scoreText;
+    public Text livesText;
     public Text winText;
     public GameObject exitRamp;
     public GameObject DEBUGStartingCheckpoint;
@@ -51,6 +55,12 @@ public class PlayerController : MonoBehaviour
             other.gameObject.SetActive(false);
             count += 1;
             scoreText.text = "Score: " + count;
+
+            if (count >= 16)
+            {
+                // winText.gameObject.SetActive(true);
+                exitRamp.SetActive(true);
+            }
         }
 
         // Collide with checkpoints
@@ -59,18 +69,28 @@ public class PlayerController : MonoBehaviour
             lastCheckpoint = other.gameObject.transform.position;
         }
 
-        if (count >= 16)
+        // Collide with Portals
+        if (other.gameObject.CompareTag("Portal"))
         {
-            // winText.gameObject.SetActive(true);
-            exitRamp.SetActive(true);
+            SceneManager.LoadScene("WinScene");
         }
     }
 
     private void Respawn()
     {
-        transform.position = lastCheckpoint;
-        transform.GetComponent<Rigidbody>().velocity = Vector3.zero;
-        transform.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
+        lives -= 1;
+        livesText.text = "Lives: " + lives;
+
+        if (lives <= 0)
+        {
+            SceneManager.LoadScene("GameOverScene");
+        }
+        else
+        {
+            transform.position = lastCheckpoint;
+            transform.GetComponent<Rigidbody>().velocity = Vector3.zero;
+            transform.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
+        }
     }
 
     //TODO this better, should be a more general handler for custom checkpoints that are event-bound (like leaving a collision)
