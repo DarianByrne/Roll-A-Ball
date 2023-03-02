@@ -6,7 +6,7 @@ public class PlayerController : MonoBehaviour
 {
     public float speed = 800.0f;
     // PickUp count
-    private int count = 0;
+    private int count = -1;
     // Lives count (+1 because of the initial respawn)
     private int lives = 5 + 1;
     public Text scoreText;
@@ -16,13 +16,16 @@ public class PlayerController : MonoBehaviour
     public GameObject DEBUGStartingCheckpoint;
     // In future this could be the GameObject of the last checkpoint rather than just it's position
     private Vector3 lastCheckpoint;
+    private GameObject[] pickUps;
 
     void Start()
     {
         // exitRamp.SetActive(false);
         //TODO remove after debugging
         lastCheckpoint = DEBUGStartingCheckpoint.transform.position;
+        pickUps = GameObject.FindGameObjectsWithTag("PickUp");
         Respawn();
+        UpdateScore();
     }
 
     void FixedUpdate()
@@ -53,10 +56,9 @@ public class PlayerController : MonoBehaviour
         if (other.gameObject.CompareTag("PickUp"))
         {
             other.gameObject.SetActive(false);
-            count += 1;
-            scoreText.text = "Score: " + count;
+            UpdateScore();
 
-            if (count >= 16)
+            if (count >= pickUps.Length)
             {
                 // winText.gameObject.SetActive(true);
                 exitRamp.SetActive(true);
@@ -91,6 +93,12 @@ public class PlayerController : MonoBehaviour
             transform.GetComponent<Rigidbody>().velocity = Vector3.zero;
             transform.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
         }
+    }
+
+    private void UpdateScore()
+    {
+        count += 1;
+        scoreText.text = "Score: " + count + "/" + pickUps.Length;
     }
 
     //TODO this better, should be a more general handler for custom checkpoints that are event-bound (like leaving a collision)
