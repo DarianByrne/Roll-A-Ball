@@ -1,3 +1,4 @@
+using System.Timers;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -17,6 +18,7 @@ public class PlayerController : MonoBehaviour
     // In future this could be the GameObject of the last checkpoint rather than just it's position
     private Vector3 lastCheckpoint;
     private GameObject[] pickUps;
+    public Stopwatch stopwatch;
 
     void Start()
     {
@@ -26,6 +28,7 @@ public class PlayerController : MonoBehaviour
         pickUps = GameObject.FindGameObjectsWithTag("PickUp");
         Respawn();
         UpdateScore();
+        stopwatch.StartStopwatch();
     }
 
     void FixedUpdate()

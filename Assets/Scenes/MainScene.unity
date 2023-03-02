@@ -835,6 +835,7 @@ MonoBehaviour:
   winText: {fileID: 942539034}
   exitRamp: {fileID: 233233656}
   DEBUGStartingCheckpoint: {fileID: 256925757}
+  stopwatch: {fileID: 604138561}
 --- !u!54 &256925763
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1400,6 +1401,7 @@ GameObject:
   - component: {fileID: 604138559}
   - component: {fileID: 604138558}
   - component: {fileID: 604138557}
+  - component: {fileID: 604138561}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1493,6 +1495,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &604138561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604138556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df0e2ce3be1667e49a9c4b8067456ac9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentTimeText: {fileID: 909031923}
 --- !u!1001 &641709967
 PrefabInstance:
   m_ObjectHideFlags: 0
