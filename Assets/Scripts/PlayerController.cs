@@ -1,4 +1,4 @@
-using System.Timers;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -7,18 +7,20 @@ public class PlayerController : MonoBehaviour
 {
     public float speed = 800.0f;
     // PickUp count
-    private int count = -1;
-    // Lives count (+1 because of the initial respawn)
-    private int lives = 5 + 1;
+    // Score count
+    private int count = 0;
+    // Lives count (can be changed within editor)
+    public int lives = 5;
     public Text scoreText;
     public Text livesText;
+    public Text timeText;
     public Text winText;
     public GameObject exitRamp;
     public GameObject DEBUGStartingCheckpoint;
     // In future this could be the GameObject of the last checkpoint rather than just it's position
     private Vector3 lastCheckpoint;
     private GameObject[] pickUps;
-    public Stopwatch stopwatch;
+    private Stopwatch stopwatch;
 
     void Start()
     {
@@ -26,8 +28,11 @@ public class PlayerController : MonoBehaviour
         //TODO remove after debugging
         lastCheckpoint = DEBUGStartingCheckpoint.transform.position;
         pickUps = GameObject.FindGameObjectsWithTag("PickUp");
+        lives += 1;
         Respawn();
+        count -= 1;
         UpdateScore();
+        stopwatch = GetComponent<Stopwatch>();
         stopwatch.StartStopwatch();
     }
 
@@ -45,6 +50,10 @@ public class PlayerController : MonoBehaviour
         {
             Respawn();
         }
+
+        // Control time
+        TimeSpan time = TimeSpan.FromSeconds(stopwatch.currentTime);
+        timeText.text = "Time: " + time.ToString(@"mm\:ss\:fff");
     }
 
     void OnTriggerEnter(Collider other)
