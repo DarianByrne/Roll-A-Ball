@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
     public float speed = 800.0f;
     // PickUp count
     // Score count
-    private int count = 0;
+    private int score = 0;
     // Lives count (can be changed within editor)
     public int lives = 5;
     public Text scoreText;
@@ -21,6 +21,9 @@ public class PlayerController : MonoBehaviour
     private Vector3 lastCheckpoint;
     private GameObject[] pickUps;
     private Stopwatch stopwatch;
+    // Results (accessed by win/game over scenes
+    public static float currentTime;
+    public static float currentLives;
 
     void Start()
     {
@@ -30,7 +33,7 @@ public class PlayerController : MonoBehaviour
         pickUps = GameObject.FindGameObjectsWithTag("PickUp");
         lives += 1;
         Respawn();
-        count -= 1;
+        score -= 1;
         UpdateScore();
         stopwatch = GetComponent<Stopwatch>();
         stopwatch.StartStopwatch();
@@ -51,8 +54,12 @@ public class PlayerController : MonoBehaviour
             Respawn();
         }
 
+        // Update results
+        currentTime = stopwatch.currentTime;
+        currentLives = lives;
+
         // Control time
-        TimeSpan time = TimeSpan.FromSeconds(stopwatch.currentTime);
+        TimeSpan time = TimeSpan.FromSeconds(currentTime);
         timeText.text = "Time: " + time.ToString(@"mm\:ss\:fff");
     }
 
@@ -70,7 +77,7 @@ public class PlayerController : MonoBehaviour
             other.gameObject.SetActive(false);
             UpdateScore();
 
-            if (count >= pickUps.Length)
+            if (score >= pickUps.Length)
             {
                 // winText.gameObject.SetActive(true);
                 exitRamp.SetActive(true);
@@ -109,8 +116,8 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateScore()
     {
-        count += 1;
-        scoreText.text = "Score: " + count + "/" + pickUps.Length;
+        score += 1;
+        scoreText.text = "Score: " + score + "/" + pickUps.Length;
     }
 
     //TODO this better, should be a more general handler for custom checkpoints that are event-bound (like leaving a collision)
