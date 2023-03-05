@@ -60,11 +60,4 @@ public class ElavatorMover : MonoBehaviour
             movingDown = true;
         }
     }
-    // void OnCollisionExit(Collision collision)
-    // {
-    //     if (collision.collider.gameObject.CompareTag("Player"))
-    //     {
-    //         player.SendMessage("ElavatorCheckpoint");
-    //     }
-    // }
 }

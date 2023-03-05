@@ -6,7 +6,6 @@ using UnityEngine.UI;
 public class PlayerController : MonoBehaviour
 {
     public float speed = 800.0f;
-    // PickUp count
     // Score count
     private int score = 0;
     // Lives count (can be changed within editor)
@@ -27,7 +26,6 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        // exitRamp.SetActive(false);
         //TODO remove after debugging
         lastCheckpoint = DEBUGStartingCheckpoint.transform.position;
         pickUps = GameObject.FindGameObjectsWithTag("PickUp");
@@ -79,7 +77,6 @@ public class PlayerController : MonoBehaviour
 
             if (score >= pickUps.Length)
             {
-                // winText.gameObject.SetActive(true);
                 exitRamp.SetActive(true);
             }
         }
@@ -119,11 +116,4 @@ public class PlayerController : MonoBehaviour
         score += 1;
         scoreText.text = "Score: " + score + "/" + pickUps.Length;
     }
-
-    //TODO this better, should be a more general handler for custom checkpoints that are event-bound (like leaving a collision)
-    // void ElavatorCheckpoint()
-    // {
-    //     lastCheckpoint = new Vector3(0.0f, 10.5f, 72.0f);
-    // }
-
 }
